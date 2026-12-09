@@ -68,24 +68,45 @@ const groups = {
 };
 const list=document.getElementById('list'), search=document.getElementById('search'), filter=document.getElementById('filter'), status=document.getElementById('status');
 let activeUtterance=null;
+let arabicVoices=[];
+const audioHelp=document.createElement('div');
+audioHelp.id='audioHelp'; audioHelp.className='notice'; audioHelp.style.display='none';
+audioHelp.setAttribute('role','status');
+document.querySelector('.toolbar').insertAdjacentElement('afterend',audioHelp);
+function refreshVoices(){
+ if(!('speechSynthesis' in window)) return;
+ arabicVoices=speechSynthesis.getVoices().filter(v=>/^ar([_-]|$)/i.test(v.lang));
+}
+if('speechSynthesis' in window){
+ refreshVoices(); speechSynthesis.addEventListener('voiceschanged',refreshVoices);
+}
+function showAudioHelp(message){audioHelp.textContent=message;audioHelp.style.display='block';}
 function speak(text,btn){
-  if(!('speechSynthesis' in window)){alert('இந்த browser-ல் text-to-speech வசதி இல்லை.');return}
-  speechSynthesis.cancel();
-  document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));
-  const u=new SpeechSynthesisUtterance(text); u.lang='ar-SA'; u.rate=.78; u.pitch=1;
-  const voices=speechSynthesis.getVoices();
-  const voice=voices.find(v=>/^ar(-|_)/i.test(v.lang));
-  if(voice)u.voice=voice;
-  btn.classList.add('playing'); btn.textContent='ஒலிக்கிறது…';
-  u.onend=u.onerror=()=>{btn.classList.remove('playing');btn.textContent='🔊 ஒலித்துக் கேள்'};
-  activeUtterance=u; speechSynthesis.speak(u);
+ if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+   showAudioHelp('இந்த browser-ல் குரல் வாசிப்பு வசதி இல்லை. Android Chrome-ல் திறந்து முயற்சிக்கவும்.'); return;
+ }
+ refreshVoices();
+ if(!arabicVoices.length){
+   showAudioHelp('உங்கள் சாதனத்தில் Arabic குரல் நிறுவப்படவில்லை. Android Settings → General management / System → Text-to-speech output → Preferred engine: Speech Recognition & Synthesis by Google → Install voice data → Arabic என்பதைத் தேர்வு செய்து நிறுவுங்கள். பின்னர் இந்தப் பக்கத்தை மீண்டும் திறக்கவும்.');
+   return;
+ }
+ audioHelp.style.display='none';
+ speechSynthesis.cancel();
+ document.querySelectorAll('.playing').forEach(x=>{x.classList.remove('playing');x.textContent='🔊 ஒலித்துக் கேள்'});
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang=arabicVoices.find(v=>/^ar[-_]SA$/i.test(v.lang))?.lang || arabicVoices[0].lang;
+ u.voice=arabicVoices.find(v=>/^ar[-_]SA$/i.test(v.lang)) || arabicVoices[0];
+ u.rate=.82; u.pitch=1;
+ btn.classList.add('playing'); btn.textContent='ஒலிக்கிறது…';
+ u.onend=()=>{btn.classList.remove('playing');btn.textContent='🔊 ஒலித்துக் கேள்'};
+ u.onerror=(e)=>{btn.classList.remove('playing');btn.textContent='🔊 மீண்டும் கேள்';showAudioHelp('ஆடியோ இயக்க முடியவில்லை ('+(e.error||'unknown error')+'). Android Text-to-speech settings-ல் Arabic voice data நிறுவப்பட்டுள்ளதா, media volume உயர்த்தப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.');};
+ activeUtterance=u;
+ try{speechSynthesis.speak(u);}catch(e){u.onerror({error:'playback failed'});}
 }
 function render(){
  const q=search.value.trim().toLowerCase(), f=filter.value;
  const allowed=f==='all'?duas.map((_,i)=>i):groups[f];
- const found=allowed.filter(i=>{
-   const d=duas[i]; return [d.title,d.when,d.arabic,d.translit,d.meaning].join(' ').toLowerCase().includes(q);
- });
+ const found=allowed.filter(i=>{const d=duas[i];return [d.title,d.when,d.arabic,d.translit,d.meaning].join(' ').toLowerCase().includes(q)});
  status.textContent=`${found.length} / ${duas.length} துஆக்கள்`;
  if(!found.length){list.innerHTML='<div class="empty">பொருத்தமான துஆ கிடைக்கவில்லை.</div>';return}
  list.innerHTML=found.map(i=>{
@@ -96,11 +117,16 @@ function render(){
    <div class="label">தமிழ் உச்சரிப்பு</div><div class="translit">${safe(d.translit)}</div>
    <div class="label">தமிழ் பொருள்</div><p class="meaning">${safe(d.meaning)}</p>
    <div class="actions">
-    <button class="primary" onclick="speak(${JSON.stringify(d.arabic).replace(/</g,'\\u003c')},this)">🔊 ஒலித்துக் கேள்</button>
-    <button class="soft" onclick="navigator.clipboard?.writeText(${JSON.stringify(d.arabic).replace(/</g,'\\u003c')}).then(()=>this.textContent='நகலெடுக்கப்பட்டது')">அரபியை நகலெடு</button>
+    <button class="primary play-btn" type="button" data-index="${i}">🔊 ஒலித்துக் கேள்</button>
+    <button class="soft copy-btn" type="button" data-index="${i}">அரபியை நகலெடு</button>
    </div><div class="source">மூல நூல் பக்கம்: ${safe(d.source)}</div>
   </article>`;
  }).join('');
+ list.querySelectorAll('.play-btn').forEach(btn=>btn.addEventListener('click',()=>speak(duas[Number(btn.dataset.index)].arabic,btn)));
+ list.querySelectorAll('.copy-btn').forEach(btn=>btn.addEventListener('click',async()=>{
+   try{await navigator.clipboard.writeText(duas[Number(btn.dataset.index)].arabic);btn.textContent='நகலெடுக்கப்பட்டது';}
+   catch(e){showAudioHelp('நகலெடுக்க முடியவில்லை. உங்கள் browser-ல் clipboard permission அனுமதிக்கவும்.');}
+ }));
 }
 search.addEventListener('input',render); filter.addEventListener('change',render);
 render();
