@@ -42,6 +42,7 @@ a{color:var(--blue)}
   <div class="notice"><strong>ஆடியோ குறிப்பு:</strong> “ஒலித்துக் கேள்” பொத்தான் உங்கள் சாதனத்தின் Arabic text-to-speech குரலைப் பயன்படுத்தும். இது மனித குர்ஆன் ஓதல் அல்லது தஜ்வீத் சரிபார்க்கப்பட்ட துஆ பதிவு அல்ல. சரியான உச்சரிப்பை ஆசிரியர்/அறிஞரிடம் சரிபார்த்து பயிற்சி செய்யுங்கள்.</div>
   <div class="toolbar">
     <input id="search" type="search" placeholder="துஆவைத் தேடுங்கள்..." aria-label="துஆவைத் தேடுங்கள்">
+    <button id="testAudio" class="primary" type="button">🔊 குரலைச் சோதிக்க</button>
     <select id="filter" aria-label="பகுதி வடிகட்டி">
       <option value="all">அனைத்து துஆக்களும்</option>
       <option value="ihram">இஹ்ராம் & தல்பியா</option>
@@ -78,31 +79,38 @@ function refreshVoices(){
  arabicVoices=speechSynthesis.getVoices().filter(v=>/^ar([_-]|$)/i.test(v.lang));
 }
 if('speechSynthesis' in window){
- refreshVoices(); speechSynthesis.addEventListener('voiceschanged',refreshVoices);
+ refreshVoices();
+ if(typeof speechSynthesis.addEventListener==='function') speechSynthesis.addEventListener('voiceschanged',refreshVoices);
+ else speechSynthesis.onvoiceschanged=refreshVoices;
 }
 function showAudioHelp(message){audioHelp.textContent=message;audioHelp.style.display='block';}
 function speak(text,btn){
  if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
-   showAudioHelp('இந்த browser-ல் குரல் வாசிப்பு வசதி இல்லை. Android Chrome-ல் திறந்து முயற்சிக்கவும்.'); return;
+   showAudioHelp('இந்த browser-ல் Text-to-Speech வசதி இல்லை. Chrome அல்லது Edge-இன் புதிய பதிப்பில் திறந்து முயற்சிக்கவும்.'); return;
  }
  refreshVoices();
- if(!arabicVoices.length){
-   showAudioHelp('உங்கள் சாதனத்தில் Arabic குரல் நிறுவப்படவில்லை. Android Settings → General management / System → Text-to-speech output → Preferred engine: Speech Recognition & Synthesis by Google → Install voice data → Arabic என்பதைத் தேர்வு செய்து நிறுவுங்கள். பின்னர் இந்தப் பக்கத்தை மீண்டும் திறக்கவும்.');
-   return;
- }
- audioHelp.style.display='none';
  speechSynthesis.cancel();
  document.querySelectorAll('.playing').forEach(x=>{x.classList.remove('playing');x.textContent='🔊 ஒலித்துக் கேள்'});
  const u=new SpeechSynthesisUtterance(text);
- u.lang=arabicVoices.find(v=>/^ar[-_]SA$/i.test(v.lang))?.lang || arabicVoices[0].lang;
- u.voice=arabicVoices.find(v=>/^ar[-_]SA$/i.test(v.lang)) || arabicVoices[0];
+ u.lang='ar-SA';
+ const preferred=arabicVoices.find(v=>/^ar[-_]SA$/i.test(v.lang)) || arabicVoices[0];
+ if(preferred) u.voice=preferred;
  u.rate=.82; u.pitch=1;
  btn.classList.add('playing'); btn.textContent='ஒலிக்கிறது…';
- u.onend=()=>{btn.classList.remove('playing');btn.textContent='🔊 ஒலித்துக் கேள்'};
- u.onerror=(e)=>{btn.classList.remove('playing');btn.textContent='🔊 மீண்டும் கேள்';showAudioHelp('ஆடியோ இயக்க முடியவில்லை ('+(e.error||'unknown error')+'). Android Text-to-speech settings-ல் Arabic voice data நிறுவப்பட்டுள்ளதா, media volume உயர்த்தப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.');};
+ let finished=false;
+ const finish=()=>{if(finished)return;finished=true;btn.classList.remove('playing');btn.textContent='🔊 ஒலித்துக் கேள்'};
+ u.onstart=()=>{audioHelp.style.display='none'};
+ u.onend=finish;
+ u.onerror=(e)=>{finish();showAudioHelp('Browser audio error: '+(e.error||'unknown')+'. குரல் சேவை இந்த browser-ல் கிடைக்கவில்லை. Chrome/Edge-ல் முயற்சிக்கவும்; media volume மற்றும் browser permissions-ஐ சரிபார்க்கவும்.');};
  activeUtterance=u;
- try{speechSynthesis.speak(u);}catch(e){u.onerror({error:'playback failed'});}
+ try{
+   speechSynthesis.speak(u);
+   // Some browsers retain a paused speech queue after returning from background.
+   if(speechSynthesis.paused) speechSynthesis.resume();
+ }catch(e){finish();showAudioHelp('இந்த browser-ல் குரலைத் தொடங்க முடியவில்லை: '+e.message);}
 }
+document.getElementById('testAudio').addEventListener('click',function(){speak('مَرْحَبًا، هَذَا اخْتِبَارٌ لِلصَّوْتِ',this)});
+
 function render(){
  const q=search.value.trim().toLowerCase(), f=filter.value;
  const allowed=f==='all'?duas.map((_,i)=>i):groups[f];
