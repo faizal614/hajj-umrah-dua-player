@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153b66">
+<title>ஹஜ் & உம்ரா துஆ ஆடியோ வழிகாட்டி</title>
+<style>
+:root{--navy:#153b66;--blue:#2367a5;--teal:#187c72;--gold:#b9852c;--ink:#263449;--muted:#66758a;--bg:#f4f7fb;--line:#dce5ef;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Tamil","Lohit Tamil",sans-serif}
+header{background:linear-gradient(135deg,#153b66,#2367a5);color:white;padding:30px 18px 26px}
+.wrap{max-width:980px;margin:auto}h1{font-size:clamp(25px,5vw,38px);margin:0 0 8px}header p{margin:0;color:#e4eef9;font-size:15px;line-height:1.7}
+.notice{margin:18px auto 0;background:#fff6df;border:1px solid #ead7a8;border-radius:12px;padding:12px 14px;color:#624d24;font-size:14px;line-height:1.65}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input,select,button{font:inherit}input,select{background:white;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);min-height:46px}
+#search{flex:1;min-width:190px}
+button{border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:650}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9dc5ed;outline-offset:2px}
+.primary{background:var(--blue);color:white}.soft{background:#eaf2fb;color:var(--navy)}.stop{background:#fbeceb;color:#a33c35}
+.status{font-size:13px;color:var(--muted);margin:0 0 12px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;margin:13px 0;padding:18px;box-shadow:0 3px 12px #173b6608}
+.cardtop{display:flex;align-items:flex-start;gap:12px}.num{flex:none;width:34px;height:34px;border-radius:50%;background:#eaf2fb;color:var(--blue);display:grid;place-items:center;font-weight:800}
+h2{font-size:20px;margin:2px 0 8px;color:var(--navy)}.when{font-size:14px;line-height:1.7;color:#526276;margin:0 0 14px}
+.label{font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--muted);margin:15px 0 6px}
+.arabic{font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:clamp(25px,4vw,34px);line-height:2;text-align:center;direction:rtl;white-space:pre-line;background:#fff9eb;border:1px solid #efe1bf;border-radius:12px;padding:15px 12px;color:#553b18}
+.translit{background:#edf8f4;border:1px solid #cfe8de;border-radius:12px;padding:12px 14px;line-height:1.9}
+.meaning{line-height:1.9;margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{font-size:14px}
+.source{font-size:12px;color:var(--muted);margin-top:12px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+footer{padding:25px 4px 45px;color:var(--muted);font-size:13px;line-height:1.8}
+a{color:var(--blue)}
+@media(min-width:700px){.card{padding:22px}.arabic{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>ஹஜ் & உம்ரா — துஆ ஆடியோ வழிகாட்டி</h1>
+  <p>அரபு வாசகம் · தமிழ் உச்சரிப்பு · தமிழ் பொருள் · கேட்டு பயிற்சி செய்யும் வசதி</p>
+</div></header>
+<main class="wrap" style="padding:0 16px">
+  <div class="notice"><strong>ஆடியோ குறிப்பு:</strong> “ஒலித்துக் கேள்” பொத்தான் உங்கள் சாதனத்தின் Arabic text-to-speech குரலைப் பயன்படுத்தும். இது மனித குர்ஆன் ஓதல் அல்லது தஜ்வீத் சரிபார்க்கப்பட்ட துஆ பதிவு அல்ல. சரியான உச்சரிப்பை ஆசிரியர்/அறிஞரிடம் சரிபார்த்து பயிற்சி செய்யுங்கள்.</div>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="துஆவைத் தேடுங்கள்..." aria-label="துஆவைத் தேடுங்கள்">
+    <select id="filter" aria-label="பகுதி வடிகட்டி">
+      <option value="all">அனைத்து துஆக்களும்</option>
+      <option value="ihram">இஹ்ராம் & தல்பியா</option>
+      <option value="tawaf">தவாஃப்</option>
+      <option value="saee">ஸஃபா & மர்வா</option>
+      <option value="arafah">அரஃபா</option>
+      <option value="madinah">மதீனா & மண்ணறை</option>
+    </select>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div id="list"></div>
+  <footer>
+    <strong>ஆன்லைன் ஆடியோ ஆதாரங்கள்:</strong><br>
+    <a href="https://qfatima.com/hajj-umra-audio" target="_blank" rel="noopener">QFatima — Hajj & Umra Audio Library</a> (பல ஹஜ்/உம்ரா தலைப்புகளுக்கான MP3 பதிவுகள்). அந்தப் பக்கத்தின் ஒவ்வொரு பதிவும் இங்குள்ள துஆவின் அதே அரபு வாசகம் என்பதை உறுதி செய்யாமல் நேரடியாகப் பயன்படுத்த வேண்டாம்.<br>
+    <a href="https://api-docs.quran.com/docs/sdk/javascript/audio/" target="_blank" rel="noopener">Quran Foundation Audio API</a> — குர்ஆன் வசனங்களுக்கான recitation audio; பொதுவான எல்லா துஆக்களுக்கும் அல்ல.<br><br>
+    இந்தப் பக்கத்தின் உரைகள் நீங்கள் வழங்கிய தமிழ் ஹஜ்–உம்ரா வழிகாட்டியில் இருந்து எடுக்கப்பட்ட 19 பதிவுகளின் அடிப்படையில் அமைக்கப்பட்டவை.
+  </footer>
+</main>
+<script>
+const duas = [{"title": "ஹஜ் தமத்துஉ நிய்யத்", "when": "மீகாத் இடத்தில் முதலில் உம்ராவுக்காக இஹ்ராம் அணிந்து நிய்யத் செய்யும்போது.", "arabic": "لَبَّيْكَ عُمْرَةً مُتَمَتِّعًا بِهَا إِلَى الْحَجِّ", "translit": "லப்பைக்க உம்ரதன் முதமத்திஅன் பிஹா இலல் ஹஜ்.", "meaning": "அல்லாஹ்வே! ஹஜ்ஜுடன் இணைத்து உம்ரா செய்வதற்காக உன்னிடம் வந்துள்ளேன்.", "source": "18"}, {"title": "உம்ராவுக்கான நிய்யத்", "when": "உம்ராவுக்காக இஹ்ராம் நிய்யத் செய்யும்போது.", "arabic": "لَبَّيْكَ عُمْرَةً", "translit": "லப்பைக்க உம்ரதன்.", "meaning": "அல்லாஹ்வே! உம்ரா செய்வதற்காக வந்துள்ளேன்.", "source": "18"}, {"title": "உம்ரா மற்றும் ஹஜ் இரண்டிற்குமான நிய்யத்", "when": "உம்ராவும் ஹஜ்ஜும் இணைத்துச் செய்யும் நிய்யத் வாசகம்.", "arabic": "لَبَّيْكَ عُمْرَةً وَحَجًّا", "translit": "லப்பைக்க உம்ரதன் வ ஹஜ்ஜன்.", "meaning": "அல்லாஹ்வே! உம்ராவும் ஹஜ்ஜும் செய்வதற்காக வந்துள்ளேன்.", "source": "18"}, {"title": "ஹஜ்ஜுக்கான நிய்யத்", "when": "ஹஜ்ஜுக்கான இஹ்ராம் நிய்யத் செய்யும்போது.", "arabic": "لَبَّيْكَ حَجًّا", "translit": "லப்பைக்க ஹஜ்ஜன்.", "meaning": "அல்லாஹ்வே! ஹஜ் செய்வதற்காக வந்துள்ளேன்.", "source": "18"}, {"title": "தல்பியா", "when": "இஹ்ராம் நிய்யத் செய்ததிலிருந்து உம்ரா / ஹஜ் நடைமுறையில் நிறுத்த வேண்டிய நிலை வரும் வரை.", "arabic": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ\nلَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ\nإِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ\nوَالْمُلْكَ لَا شَرِيكَ لَكَ", "translit": "லப்பைக்க அல்லாஹும்ம லப்பைக். லப்பைக்க லா ஷரீக்க லக்க லப்பைக். இன்னல் ஹம்த வந்நிஃமத லக்க. வல்முல்க், லா ஷரீக்க லக்.", "meaning": "அல்லாஹ்வே! இதோ உன் அழைப்புக்கு பதிலளித்து வந்துவிட்டேன். உனக்கு இணை யாருமில்லை. புகழும் அருட்கொடைகளும் உனக்கே உரியவை. ஆட்சியும் உனக்கே உரியது. உனக்கு இணை யாருமில்லை.", "source": "19"}, {"title": "ஹஜ்ருல் அஸ்வத் அருகில்", "when": "தவாஃப் தொடங்கும்போது ஹஜ்ருல் அஸ்வத் கல்லை அடையும் இடத்தில்.", "arabic": "بِسْمِ اللَّهِ اللَّهُ أَكْبَرُ", "translit": "பிஸ்மில்லாஹி, அல்லாஹு அக்பர்.", "meaning": "அல்லாஹ்வின் பெயரால். அல்லாஹ் மிகப் பெரியவன்.", "source": "21"}, {"title": "தவாஃப் தொடங்கும்போது ஓதும் துஆ", "when": "தவாஃப் தொடங்கும் போது நூலில் குறிப்பிடப்பட்டுள்ள வாசகம்.", "arabic": "اللَّهُمَّ إِيمَانًا بِكَ وَتَصْدِيقًا بِكِتَابِكَ وَوَفَاءً بِعَهْدِكَ وَاتِّبَاعًا لِسُنَّةِ نَبِيِّكَ مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ", "translit": "அல்லாஹும்ம ஈமானன் பிக்க, வ தஸ்தீகன் பி கிதாபிக்க, வ வஃபாஅன் பி அஹ்திக்க, வத்திபாஅன் லி சுன்னதி நபிய்யிக்க முஹம்மதின் ஸல்லல்லாஹு அலைஹி வஸல்லம்.", "meaning": "அல்லாஹ்வே! உன்னை நம்பிக்கைக் கொண்டு, உன் வேதத்தை உண்மைப்படுத்தி, உனது வாக்குறுதியை நிறைவேற்றி, உன் நபி முஹம்மது (ஸல்) அவர்களின் வழிமுறையைப் பின்பற்றி இதைச் செய்கிறேன்.", "source": "22"}, {"title": "ருக்னுல் யமானிக்கும் ஹஜ்ருல் அஸ்வத்துக்கும் இடையில்", "when": "தவாஃப் செய்யும் ஒவ்வொரு சுற்றிலும் ருக்னுல் யமானியிலிருந்து ஹஜ்ருல் அஸ்வத் வரை செல்லும்போது.", "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "translit": "ரப்பனா ஆத்தினா ஃபித்துன்யா ஹஸனதன், வ ஃபில் ஆகிரதி ஹஸனதன், வ கினா அதாபன்னார்.", "meaning": "எங்கள் இறைவா! இவ்வுலகிலும் எங்களுக்கு நன்மையைத் தா. மறுமையிலும் நன்மையைத் தா. நரக வேதனையிலிருந்து எங்களைக் காப்பாற்று!", "source": "23"}, {"title": "மகாமு இப்ராஹீம் – குர்ஆன் வசனம்", "when": "தவாஃப் முடிந்ததும் இரண்டு ரக்அத் தொழுகை நிறைவேற்றுவது தொடர்பாக நூலில் குறிப்பிடப்பட்டுள்ளது.", "arabic": "وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى", "translit": "வத்தகிதூ மின் மகாமி இப்ராஹீம முஸல்லா.", "meaning": "இப்ராஹீம் நின்ற இடத்தைத் தொழுமிடமாக எடுத்துக் கொள்ளுங்கள். (குர்ஆன் 2:125-ன் பகுதி)", "source": "24"}, {"title": "ஸஃபா – குர்ஆன் வசனம்", "when": "ஸஈ தொடங்க ஸஃபா மலையை அடைந்ததும்.", "arabic": "إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ", "translit": "இன்னஸ் ஸஃபா வல் மர்வத மின் ஷஆஇரில்லாஹ்.", "meaning": "நிச்சயமாக ஸஃபாவும் மர்வாவும் அல்லாஹ்வின் அடையாளங்களில் உள்ளவை. (குர்ஆன் 2:158-ன் பகுதி)", "source": "26"}, {"title": "ஸஃபாவில் ஸஈ தொடங்கும்போது", "when": "ஸஈயை ஸஃபாவில் தொடங்கும்போது.", "arabic": "أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ", "translit": "அப்தஉ பிமா பதஅல்லாஹு பிஹி.", "meaning": "அல்லாஹ் எதிலிருந்து தொடங்கியுள்ளானோ அதிலிருந்து நானும் தொடங்குகிறேன்.", "source": "26"}, {"title": "ஸஃபா மற்றும் மர்வாவில் ஓதும் திக்ர்", "when": "ஸஃபா மற்றும் மர்வா மலைகளில் ஏறி கிப்லாவை நோக்கி நின்றதும். நூலில் மூன்று முறை கூறி இடையில் துஆ செய்யுமாறு குறிப்பிடுகிறது.", "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ\nلَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ أَنْجَزَ وَعْدَهُ وَنَصَرَ عَبْدَهُ وَهَزَمَ الْأَحْزَابَ وَحْدَهُ", "translit": "லா இலாஹ இல்லல்லாஹு வஹ்தஹு லா ஷரீக்க லஹு, லஹுல் முல்கு வலஹுல் ஹம்து, வஹுவ அலா குல்லி ஷையின் கதீர். லா இலாஹ இல்லல்லாஹு வஹ்தஹு, அன்ஜஸ வஃதஹு, வ நஸர அப்தஹு, வ ஹஸமல் அஹ்ஸாப வஹ்தஹு.", "meaning": "வணக்கத்திற்குரியவன் அல்லாஹ்வைத் தவிர வேறு யாருமில்லை. அவன் தனித்தவன்; அவனுக்கு இணை யாருமில்லை. ஆட்சியும் புகழும் அவனுக்கே உரியது. அவன் அனைத்துப் பொருட்களின் மீதும் ஆற்றல் உள்ளவன். அல்லாஹ் தனது வாக்குறுதியை நிறைவேற்றினான்; தனது அடியாருக்கு உதவினான்; எதிரிகளின் கூட்டங்களைத் தனித்தே தோற்கடித்தான்.", "source": "26–27"}, {"title": "அரஃபாவில் தக்பீர் மற்றும் தஹ்லீல்", "when": "துல் ஹிஜ்ஜா 9 ஆம் நாள் அரஃபாவில் இருக்கும் நேரத்தில்.", "arabic": "اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ لَا إِلَهَ إِلَّا اللَّهُ\nاللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ وَلِلَّهِ الْحَمْدُ", "translit": "அல்லாஹு அக்பர், அல்லாஹு அக்பர், அல்லாஹு அக்பர், லா இலாஹ இல்லல்லாஹ். அல்லாஹு அக்பர், அல்லாஹு அக்பர், அல்லாஹு அக்பர், வலில்லாஹில் ஹம்து.", "meaning": "அல்லாஹ் மிகப் பெரியவன். அல்லாஹ்வைத் தவிர வணக்கத்திற்குரியவன் வேறு யாருமில்லை. எல்லாப் புகழும் அல்லாஹ்வுக்கே.", "source": "35"}, {"title": "அரஃபாவில் அதிகமாக ஓதும் துஆ", "when": "அரஃபாவில் துஆ, திக்ர், இஸ்திஃக்ஃபார் அதிகமாகச் செய்யும் நேரத்தில்.", "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", "translit": "லா இலாஹ இல்லல்லாஹு வஹ்தஹு லா ஷரீக்க லஹு, லஹுல் முல்கு வலஹுல் ஹம்து, வஹுவ அலா குல்லி ஷையின் கதீர்.", "meaning": "அல்லாஹ்வைத் தவிர வேறு இறைவன் இல்லை. அவன் தனித்தவன். அவனுக்கு இணை யாருமில்லை. ஆட்சியும் புகழும் அவனுக்கே உரியது. அவன் அனைத்தின் மீதும் ஆற்றல் உள்ளவன்.", "source": "36"}, {"title": "மஸ்ஜிதுக்குள் நுழையும்போது", "when": "மஸ்ஜிதுந் நபவிக்குள் நுழையும்போது, உட்காருவதற்கு முன்பு.", "arabic": "أَعُوذُ بِاللَّهِ الْعَظِيمِ وَبِوَجْهِهِ الْكَرِيمِ وَسُلْطَانِهِ الْقَدِيمِ مِنَ الشَّيْطَانِ الرَّجِيمِ\nبِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ\nاللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", "translit": "அஊது பில்லாஹில் அழீம், வ பிவஜ்ஹிஹில் கரீம், வ சுல்தானிஹில் கதீம், மினஷ் ஷைத்தானிர் ரஜீம். பிஸ்மில்லாஹி, வஸ்ஸலாத்து வஸ்ஸலாமு அலா ரசூலில்லாஹ். அல்லாஹும்மஃப்தஹ் லீ அப்வாப ரஹ்மதிக்.", "meaning": "விரட்டப்பட்ட ஷைத்தானிடமிருந்து மகத்தான அல்லாஹ்விடமும் அவனது கண்ணியமான முகத்திடமும் பாதுகாப்புத் தேடுகிறேன். அல்லாஹ்வின் பெயரால் நுழைகிறேன். அல்லாஹ்வின் தூதர் மீது சாந்தியும் சமாதானமும் உண்டாகட்டும். அல்லாஹ்வே! உனது அருளின் வாசல்களை எனக்குத் திறந்து கொடு.", "source": "52"}, {"title": "நபி முஹம்மது (ஸல்) அவர்களுக்கு ஸலாம்", "when": "மதீனாவில் நபி (ஸல்) அவர்களின் அடக்கத்தலம் அருகே ஸலாம் கூறும்போது.", "arabic": "السَّلَامُ عَلَيْكَ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ يَا نَبِيَّ اللَّهِ صَلَّى اللَّهُ عَلَيْكَ وَسَلَّمَ\nالسَّلَامُ عَلَيْكَ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ يَا رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْكَ وَسَلَّمَ", "translit": "அஸ்ஸலாமு அலைக்க வ ரஹ்மத்துல்லாஹி வ பரக்காத்துஹு, யா நபிய்யல்லாஹ். அஸ்ஸலாமு அலைக்க வ ரஹ்மத்துல்லாஹி வ பரக்காத்துஹு, யா ரசூலல்லாஹ்.", "meaning": "அல்லாஹ்வின் தூதரே! உங்கள் மீது அல்லாஹ்வின் சாந்தியும் அருளும் அபிவிருத்தியும் உண்டாகட்டும்.", "source": "53"}, {"title": "அபூபக்கர் (ரலி) அவர்களுக்கு ஸலாம்", "when": "நபி (ஸல்) அவர்களுக்கு ஸலாம் கூறிய பிறகு அபூபக்கர் (ரலி) அவர்களுக்கு ஸலாம் கூறும்போது.", "arabic": "السَّلَامُ عَلَيْكَ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ يَا أَبَا بَكْرٍ يَا خَلِيفَةَ رَسُولِ اللَّهِ رَضِيَ اللَّهُ عَنْكَ وَجَزَاكَ اللَّهُ خَيْرًا", "translit": "அஸ்ஸலாமு அலைக்க வ ரஹ்மத்துல்லாஹி வ பரக்காத்துஹு, யா அபா பக்ர், யா கலீஃபத ரசூலில்லாஹ். ரழியல்லாஹு அன்க வ ஜஸாக்கல்லாஹு கைரா.", "meaning": "அபூபக்கர் அவர்களே! உங்கள் மீது அல்லாஹ்வின் சாந்தியும் அருளும் உண்டாகட்டும். அல்லாஹ் உங்களைப் பொருந்திக் கொள்வானாக. உங்களுக்கு நன்மையை வழங்குவானாக.", "source": "53–54"}, {"title": "உமர் (ரலி) அவர்களுக்கு ஸலாம்", "when": "அபூபக்கர் (ரலி) அவர்களுக்கு ஸலாம் கூறிய பிறகு உமர் (ரலி) அவர்களுக்கு ஸலாம் கூறும்போது.", "arabic": "السَّلَامُ عَلَيْكَ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ يَا أَمِيرَ الْمُؤْمِنِينَ يَا عُمَرَ بْنَ الْخَطَّابِ رَضِيَ اللَّهُ عَنْكَ وَجَزَاكَ اللَّهُ خَيْرًا", "translit": "அஸ்ஸலாமு அலைக்க வ ரஹ்மத்துல்லாஹி வ பரக்காத்துஹு, யா அமீரல் முஃமினீன், யா உமர் பின் அல்கத்தாப். ரழியல்லாஹு அன்க வ ஜஸாக்கல்லாஹு கைரா.", "meaning": "உமர் பின் அல் கத்தாப் அவர்களே! உங்கள் மீது அல்லாஹ்வின் சாந்தியும் அருளும் உண்டாகட்டும். அல்லாஹ் உங்களைப் பொருந்திக் கொள்வானாக. உங்களுக்கு நன்மையை வழங்குவானாக.", "source": "54"}, {"title": "மண்ணறையில் உள்ளவர்களுக்கு ஸலாம்", "when": "ஜன்னத்துல் பகீ அல்லது முஸ்லிம்களின் மண்ணறைகளைச் சந்திக்கும்போது.", "arabic": "السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ\nوَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ\nأَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ", "translit": "அஸ்ஸலாமு அலைக்கும் அஹ்லத் தியாரி மினல் முஃமினீன வல் முஸ்லிமீன். வ இன்னா இன்ஷா அல்லாஹு பிக்கும் லாஹிகூன். அஸ்அலுல்லாஹ லனா வ லகுமுல் ஆஃபியஹ்.", "meaning": "இறைநம்பிக்கையாளர்களாகவும் முஸ்லிம்களாகவும் இந்த மண்ணறைகளில் இருப்பவர்களே! உங்கள் மீது சாந்தி உண்டாகட்டும். அல்லாஹ் நாடினால் நாங்களும் உங்களைச் சந்திக்க வருவோம். அல்லாஹ்விடம் எங்களுக்கும் உங்களுக்கும் நலத்தைக் கேட்கிறோம்.", "source": "54–55"}];
+const groups = {
+  ihram:[0,1,2,3,4], tawaf:[5,6,7,8], saee:[9,10,11],
+  arafah:[12,13], madinah:[14,15,16,17,18]
+};
+const list=document.getElementById('list'), search=document.getElementById('search'), filter=document.getElementById('filter'), status=document.getElementById('status');
+let activeUtterance=null;
+function speak(text,btn){
+  if(!('speechSynthesis' in window)){alert('இந்த browser-ல் text-to-speech வசதி இல்லை.');return}
+  speechSynthesis.cancel();
+  document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));
+  const u=new SpeechSynthesisUtterance(text); u.lang='ar-SA'; u.rate=.78; u.pitch=1;
+  const voices=speechSynthesis.getVoices();
+  const voice=voices.find(v=>/^ar(-|_)/i.test(v.lang));
+  if(voice)u.voice=voice;
+  btn.classList.add('playing'); btn.textContent='ஒலிக்கிறது…';
+  u.onend=u.onerror=()=>{btn.classList.remove('playing');btn.textContent='🔊 ஒலித்துக் கேள்'};
+  activeUtterance=u; speechSynthesis.speak(u);
+}
+function render(){
+ const q=search.value.trim().toLowerCase(), f=filter.value;
+ const allowed=f==='all'?duas.map((_,i)=>i):groups[f];
+ const found=allowed.filter(i=>{
+   const d=duas[i]; return [d.title,d.when,d.arabic,d.translit,d.meaning].join(' ').toLowerCase().includes(q);
+ });
+ status.textContent=`${found.length} / ${duas.length} துஆக்கள்`;
+ if(!found.length){list.innerHTML='<div class="empty">பொருத்தமான துஆ கிடைக்கவில்லை.</div>';return}
+ list.innerHTML=found.map(i=>{
+  const d=duas[i],safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  return `<article class="card">
+   <div class="cardtop"><div class="num">${i+1}</div><div><h2>${safe(d.title)}</h2><p class="when"><strong>எப்போது:</strong> ${safe(d.when)}</p></div></div>
+   <div class="label">அரபு வாசகம்</div><div class="arabic" lang="ar" dir="rtl">${safe(d.arabic)}</div>
+   <div class="label">தமிழ் உச்சரிப்பு</div><div class="translit">${safe(d.translit)}</div>
+   <div class="label">தமிழ் பொருள்</div><p class="meaning">${safe(d.meaning)}</p>
+   <div class="actions">
+    <button class="primary" onclick="speak(${JSON.stringify(d.arabic).replace(/</g,'\\u003c')},this)">🔊 ஒலித்துக் கேள்</button>
+    <button class="soft" onclick="navigator.clipboard?.writeText(${JSON.stringify(d.arabic).replace(/</g,'\\u003c')}).then(()=>this.textContent='நகலெடுக்கப்பட்டது')">அரபியை நகலெடு</button>
+   </div><div class="source">மூல நூல் பக்கம்: ${safe(d.source)}</div>
+  </article>`;
+ }).join('');
+}
+search.addEventListener('input',render); filter.addEventListener('change',render);
+render();
+if('speechSynthesis' in window) speechSynthesis.getVoices();
+</script>
+</body></html>
